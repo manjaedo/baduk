@@ -1,0 +1,9 @@
+{
+  "name": "baduk",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test/rules.js && node test/match.js && node test/ui.js"
+  }
+}
