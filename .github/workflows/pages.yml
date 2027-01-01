@@ -1,0 +1,30 @@
+# main에 올라오면 index.html을 빌드해 GitHub Pages로 배포한다.
+# 처음 한 번 Settings > Pages > Source를 "GitHub Actions"로 바꿔야 한다.
+name: Pages 배포
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm run build
+      - run: mkdir _site && cp index.html _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
