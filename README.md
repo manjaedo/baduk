@@ -14,6 +14,10 @@
 - `index.html`: 위 둘을 합친 결과물. 직접 고치지 말고 `npm run build`로 만듭니다.
 - `test/`: 규칙 비교(`rules.js`), AI 대국(`match.js`), 화면(`ui.js`)
 
+## 웹 배포
+`main`에 올리면 `.github/workflows/pages.yml`이 GitHub Pages(https://manjaedo.github.io/baduk/)로 배포합니다.
+처음 한 번 저장소 Settings > Pages > Source에서 GitHub Actions를 골라야 합니다. 비공개 저장소는 유료 요금제가 필요합니다.
+
 ## 테스트
 `npm test`로 실행합니다. 화면 테스트에는 Playwright와 Chromium이 필요합니다.
 
